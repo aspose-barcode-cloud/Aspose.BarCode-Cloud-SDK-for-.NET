@@ -28,8 +28,7 @@ test: nuget
 	dotnet test -v normal --framework=net$(LATEST_SDK_VERSION)
 	./scripts/run_snippets.sh
 
-# `python`, or `python3` where only that exists (e.g. a stock Ubuntu 26.04).
-PYTHON ?= $(shell command -v python 2>/dev/null || echo python3)
+PYTHON ?= python
 
 # Line coverage of the SDK library (coverlet names the report after the framework
 # because the test project multi-targets); the gate (COVERAGE_THRESHOLD, default 80) is the
